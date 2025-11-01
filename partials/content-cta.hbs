@@ -1,0 +1,137 @@
+{{!-- Content preview --}}
+<div class="content post-sneak-peek">
+  {{{html}}}
+</div>
+
+{{!-- Post Access CTA --}}
+<div class="content-cta {{visibility}}">
+  <div class="content-cta__content text-center">
+    <h2 class="content-cta__title">{{t "Come along for the ride!"}}</h2>
+
+    <p>Revenue Rulebreaker is a member-supported publication. You wouldn't think a shitty writer like me could do that but turns out I can. Get in on this fun parade when you <b>become a Legend.</b></p>
+
+    <h4 class="m-b-0"><b>Legends get:</b></h4>
+
+    <ul class="content-cta__benefits">
+      <li>All access to everything I post</li>
+      <li>Special invites and events</li>
+      <li>Recognition on The List of Legends</li>
+    </ul>
+
+    <a href="/signup/" data-portal="signup" class="content-cta__action btn btn--brand m-b">
+      <img class="content-cta__icon"
+          src="{{img_url @site.icon size="xxs"}}"
+          alt="{{@site.title}}"/>
+      {{t "Become a member"}}
+    </a>
+
+    <div class="small fw-500 content-cta__signin">
+      <span>{{t "Already have an account?"}}</span> 
+      <a href="/signin/"{{#if @custom.use_portal_links}} data-portal="signin"{{/if}} class="content-cta-alt link-no-style fw-600">
+        {{t "Sign in"}}
+      </a>
+    </div>
+
+    <img class="content-cta__img"
+        src="{{asset "images/lex.png"}}"
+        alt="{{@site.title}}"/>
+
+  </div>
+
+  <img class="content-cta__confetti confetti-1"
+      src="{{asset "images/confetti.png"}}"
+      alt="{{@site.title}}"/>
+  <img class="content-cta__confetti confetti-2"
+      src="{{asset "images/confetti.png"}}"
+      alt="{{@site.title}}"/>
+</div>
+
+<style>
+  .content-cta {
+    border: 3px solid var(--ghost-accent-color);
+    position: relative;
+  }
+
+  .content-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, var(--ghost-accent-color) 100%);
+    z-index: 1;
+    border-radius: inherit;
+    opacity: 0.15;
+  } 
+
+  .content-cta__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .content-cta__content p {
+    font-weight: 500;
+    max-width: 520px;
+    margin: 0 auto;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+
+  .content-cta__benefits {
+    margin: 0 auto;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+  }
+  .content-cta__benefits li { margin-bottom: 0!important; }
+  .content-cta__benefits li:before {
+    content: "✔";
+    font-weight: 700;
+    margin-right: 0.5rem;
+    color: var(--ghost-accent-color);
+  }
+
+  .content-cta__action {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    padding: 0.5rem 2rem;
+    align-self: center;
+  }
+
+  .content-cta__signin {
+    margin-bottom: 8rem;
+  }
+
+  .content-cta__confetti {
+    position: absolute;
+    bottom: 1rem;
+    width: 35%;
+    height: auto;
+    opacity: 1;
+  }
+
+  .content-cta__confetti.confetti-1 {
+    left: 1rem;
+  }
+
+  .content-cta__confetti.confetti-2 {
+    right: 1rem;
+  }
+
+  .content-cta__img {
+    position: absolute;
+    bottom: -25%;
+    width: 100%;
+    height: auto;
+    max-width: 300px;
+  }
+</style>

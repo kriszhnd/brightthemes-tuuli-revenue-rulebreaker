@@ -1,0 +1,52 @@
+{{!< default}}
+
+{{#page}}
+  <div class="container wrapper">
+    {{#unless @member}}
+      <section class="container wrapper section section-cta is-rel flex flex-cc radius m-b-0{{#is "home"}} is-home{{/is}}{{#is "post"}} is-post{{/is}}" 
+      data-bg-accent="{{@custom.background_accent}}">
+        <div class="section-cta__content flex flex-col flex-cc is-rel z-index-1 max-w-40">
+          <img src="{{@site.logo}}" alt="{{@site.title}}" class="section-cta__logo">
+          <h1 class="section-cta__title">{{title}}</h1>
+          <p id="cta-input-label" class="section-cta__description opacity-075">{{custom_excerpt}}</p>
+          
+          {{> subscribe-form 
+            form_type="signup"
+            form_style="inline"
+            form_class=""
+            input_class="bg-opaque"
+            input_label="cta-input-label"
+            button_text=(t 'Subscribe') 
+            button_class="btn--brand btn--gradient uppercase"
+          }}
+        </div>
+      </section>
+    {{/unless}}
+
+    {{#get "posts" include="authors,tags" filter="featured:true" limit="3"}}
+      {{#if posts}}
+        <span class="section-title lg">{{t "Featured posts"}}</span>
+        <div class="post-feed m-b-xl" data-feed-layout="grid-with-images">
+          {{#foreach posts}}
+            {{> post-card }}
+          {{/foreach}}
+        </div>
+      {{/if}}
+    {{/get}}
+
+    {{!-- Article --}}
+    <article class="{{page_class}} content post-access-{{visibility}}">
+      {{content}}
+    </article>
+  </div>
+{{/page}}
+
+<style> 
+  main + .section-cta { display: none; }
+  .section-cta__logo {
+    width: auto;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+</style>
