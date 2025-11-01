@@ -13,7 +13,7 @@
       {{!-- Featured posts --}}
       {{#if @custom.featured_posts_section}}
         {{#is "home"}}
-          {{#get "posts" include="authors,tags,tiers" filter="featured:true" limit="all"}}
+          {{#get "posts" include="authors,tags,tiers" filter="featured:true" limit="30"}}
             {{#if posts}}
               <div class="featured-posts">
                 <span class="section-title lg">{{t "Featured posts"}}</span>
@@ -46,7 +46,7 @@
   {{!-- Featured tags section --}}
   {{#is "home"}}
     {{#match @custom.featured_tags_slugs "!=" ""}}
-      {{#get "tags" filter="slug:[{{@custom.featured_tags_slugs}}]" include="count.posts" order="count.posts desc" limit="all"}}
+      {{#get "tags" filter="slug:[{{@custom.featured_tags_slugs}}]" include="count.posts" order="count.posts desc" limit="30"}}
         {{#if tags}}
           <span class="section-title lgs m-b">{{t "Explore topics"}}</span>
           <div class="grid grid-tags m-b-lg">

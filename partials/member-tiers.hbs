@@ -1,6 +1,6 @@
 
 {{!-- Render all tiers (public) --}}{{! Get all tiers with monthly price, yearly price, and benefits data }}
-{{#get "tiers" include="monthly_price,yearly_price,benefits" filter="type:[{{type}}]+visibility:public" limit="all" as |tiers|}}
+{{#get "tiers" include="monthly_price,yearly_price,benefits" filter="type:[{{type}}]+visibility:public" limit="15" as |tiers|}}
   {{#if tiers}}
     <div class="membership js-membership" data-plan-type="yearly" data-member-status="{{#if @member}}{{@member.status}}{{else}}none{{/if}}">
 

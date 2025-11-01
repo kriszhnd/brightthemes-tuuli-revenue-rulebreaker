@@ -6,7 +6,7 @@ A Ghost CMS theme.
 ## Requirements
 
 Ghost `5.0` or higher
- 
+
 
 ## Config
 

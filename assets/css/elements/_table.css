@@ -27,7 +27,7 @@ table {
   }
 
   tr {
-    white-space: pre;
+    white-space: initial;
   }
 
   thead tr {

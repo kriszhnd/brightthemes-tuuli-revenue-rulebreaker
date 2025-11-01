@@ -83,7 +83,7 @@
         try {
           const res = await api.posts
           .browse({
-            limit: 'all', 
+            limit: 100, 
             include: 'tags',
             fields: fields,
             filter: filter,

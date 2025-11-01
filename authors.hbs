@@ -13,7 +13,7 @@
 
 <div class="container wrapper">
   {{!-- List of author cards --}}
-  {{#get "authors" limit="all" include="count.posts" order="count.posts desc"}}
+  {{#get "authors" limit="100" include="count.posts" order="count.posts desc"}}
     <div class="grid authors m-b-lg">
       {{#foreach authors}}
         {{#if count.posts}}
