@@ -36,7 +36,7 @@
 
     {{!-- The Posts --}}
     <div class="tag-content {{#is "paged"}}is-paged{{/is}}">
-      {{#get "posts" include="authors,tags,tiers" filter="featured:true+tag:{{tag.slug}}" limit="30"}}
+      {{#get "posts" include="authors,tags,tiers" filter="tag:{{tag.slug}}+tag:hash-featured-tag" limit="30"}}
         {{#if posts}}
           <div class="featured-posts">
             <span class="section-title lg">{{t "Featured posts"}}</span>
@@ -68,6 +68,6 @@
 </div>
 
 <style>
-  .post-feed.js-post-feed .post-card.is-featured { display: none; }
+  .post-feed.js-post-feed .post-card.tag-hash-featured { display: none; }
   .tag-content.is-paged .featured-posts { display: none; }
 </style>
