@@ -35,16 +35,39 @@
     {{/tag}}
 
     {{!-- The Posts --}}
-    {{#if posts}}
-      <div class="post-feed js-post-feed" data-feed-layout="{{@custom.post_feed_layout}}">
-        {{#foreach posts}}
-          {{> post-card }}
-        {{/foreach}}
-      </div>
-    {{/if}}
+    <div class="tag-content {{#is "paged"}}is-paged{{/is}}">
+      {{#get "posts" include="authors,tags,tiers" filter="featured:true+tag:{{tag.slug}}" limit="30"}}
+        {{#if posts}}
+          <div class="featured-posts">
+            <span class="section-title lg">{{t "Featured posts"}}</span>
+            <div class="post-feed m-b-xl" data-feed-layout="{{@custom.post_feed_layout}}">
+              {{#foreach posts}}
+                {{> post-card }}
+              {{/foreach}}
+            </div>
+          </div>
+        {{/if}}
+      {{/get}}
+
+      {{#if posts}}
+        <div class="latest-posts">
+          <span class="section-title lg">{{t "Latest posts"}}{{#is "paged"}} (<i>{{t "Page"}} {{pagination.page}}</i>){{/is}}</span>
+          <div class="post-feed js-post-feed" data-feed-layout="{{@custom.post_feed_layout}}">
+            {{#foreach posts}}
+              {{> post-card }}
+            {{/foreach}}
+          </div>
+        </div>
+      {{/if}}
+    </div>
   </div>
 
   {{!-- Pagination --}}
   {{pagination}}
   
 </div>
+
+<style>
+  .post-feed.js-post-feed .post-card.is-featured { display: none; }
+  .tag-content.is-paged .featured-posts { display: none; }
+</style>

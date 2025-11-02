@@ -52,3 +52,23 @@
     </script>
   {{/contentFor}}
 </div>
+
+<style>
+  .card.tier.tier-legends-tier {
+    position: relative;
+  }
+  .card.tier.tier-legends-tier:before {
+    content: "Most popular";
+    position: absolute;
+    background: #ff6c45;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    line-height: 1;
+    border-radius: 6px;
+    color: white;
+    top: -16px;
+    left: calc(50% - 65px);
+  }
+</style>
